@@ -1,6 +1,8 @@
-# transfer_android
+# 📲 transfer_android — transferência massiva de imagens do Android para o PC via ADB, com limpeza segura pós-cópia
 
-### Transferência Massiva de Imagens Android via ADB · Python · Automation · Data Transfer
+### Python · ADB (Android Debug Bridge) · subprocess · tqdm · Jupyter · Automation · Data Transfer
+
+![python](https://img.shields.io/badge/python-3-4a5563) ![plataforma](https://img.shields.io/badge/plataforma-Windows%20%2B%20Android-4a5563) ![licen%C3%A7a](https://img.shields.io/badge/licen%C3%A7a-n%C3%A3o%20definida-4a5563)
 
 ## Status
 
@@ -14,7 +16,7 @@ A solução utiliza uma estratégia de **transferência contínua da pasta**, se
 
 ---
 
-# Sobre o Projeto
+## Descrição / Contexto
 
 A proposta é transformar um processo potencialmente lento e sujeito a falhas em um fluxo automatizado:
 
@@ -36,7 +38,7 @@ O script foi pensado especialmente para cenários envolvendo **milhares de image
 
 ---
 
-# Problema
+## 🧭 Origem do Projeto — Problema
 
 Transferir grandes quantidades de arquivos utilizando o Windows Explorer e MTP pode resultar em:
 
@@ -50,7 +52,7 @@ O projeto utiliza ADB como alternativa para estabelecer comunicação direta com
 
 ---
 
-# Objetivo
+## 🎯 Objetivo
 
 Automatizar a transferência de grandes volumes de arquivos entre Android e PC, com foco em:
 
@@ -63,7 +65,7 @@ Automatizar a transferência de grandes volumes de arquivos entre Android e PC, 
 
 ---
 
-# Funcionalidades
+## ✨ Funcionalidades
 
 - Transferência de grandes volumes de imagens;
 - Comunicação com Android através de ADB;
@@ -77,7 +79,7 @@ Automatizar a transferência de grandes volumes de arquivos entre Android e PC, 
 
 ---
 
-# Arquitetura do Fluxo
+## 🏗️ Arquitetura do Fluxo
 
 ```text
         Android Device
@@ -114,7 +116,7 @@ Automatizar a transferência de grandes volumes de arquivos entre Android e PC, 
 
 ---
 
-# Estratégia de Transferência
+## ⚙️ Funcionamento — Estratégia de Transferência
 
 O principal diferencial do projeto está na utilização do **ADB** para comunicação direta com o dispositivo.
 
@@ -144,7 +146,7 @@ Essa estratégia reduz o overhead associado ao gerenciamento individual dos arqu
 
 ---
 
-# Segurança da Limpeza
+## 🛡️ Segurança da Limpeza
 
 A exclusão dos arquivos no dispositivo é executada somente após a conclusão da transferência.
 
@@ -168,85 +170,7 @@ Essa lógica reduz o risco de perder os arquivos de origem em uma transferência
 
 ---
 
-# Pré-requisitos
-
-## Python
-
-Python 3.x instalado no computador.
-
-## ADB
-
-O **Android Debug Bridge** deve estar instalado e configurado.
-
-O ADB normalmente está disponível através das ferramentas de plataforma do Android SDK.
-
-## Depuração USB
-
-No Android:
-
-1. Ativar o modo desenvolvedor;
-2. Habilitar a depuração USB;
-3. Conectar o dispositivo via USB;
-4. Autorizar a chave de depuração no dispositivo.
-
----
-
-# Configuração
-
-O script permite configurar:
-
-- Caminho do `adb.exe`;
-- Diretório de origem no Android;
-- Diretório de destino no PC.
-
-Exemplo de localização do ADB no Windows:
-
-```text
-C:\Users\<seu_usuario>\AppData\Local\Android\Sdk\platform-tools\adb.exe
-```
-
-A estrutura deve ser ajustada conforme a instalação do Android SDK.
-
----
-
-# Como Executar
-
-## 1. Clonar
-
-```bash
-git clone <repo-url>
-cd transfer_android
-```
-
-## 2. Configurar ADB
-
-Verifique se o dispositivo é reconhecido:
-
-```bash
-adb devices
-```
-
-O dispositivo deve aparecer como autorizado.
-
-## 3. Configurar caminhos
-
-Ajuste no script:
-
-- caminho do ADB;
-- pasta de origem no Android;
-- pasta de destino no PC.
-
-## 4. Executar
-
-```bash
-python transfer_whatsapp.py
-```
-
-O processo executará a transferência e, após a conclusão bem-sucedida, realizará a limpeza da origem.
-
----
-
-# Exemplo de Fluxo
+## 🔎 Exemplo de Fluxo
 
 ```text
 WhatsApp Media
@@ -266,31 +190,7 @@ Arquivos removidos do Android
 
 ---
 
-# Casos de Uso
-
-### WhatsApp
-
-Transferência de grandes volumes de imagens e mídias armazenadas no dispositivo.
-
-### Backup Local
-
-Criação de cópias locais de diretórios do Android.
-
-### Limpeza de Armazenamento
-
-Transferir arquivos para o PC e liberar espaço no dispositivo.
-
-### Migração de Dados
-
-Mover grandes volumes de arquivos entre Android e computador.
-
-### Automação
-
-Transformar uma tarefa manual e repetitiva em um processo executável por script.
-
----
-
-# Tecnologias
+## 🛠️ Tecnologias
 
 | Categoria | Tecnologia |
 |---|---|
@@ -303,7 +203,31 @@ Transformar uma tarefa manual e repetitiva em um processo executável por script
 
 ---
 
-# O que este projeto demonstra
+## 🚀 Aplicações — Casos de Uso
+
+#### WhatsApp
+
+Transferência de grandes volumes de imagens e mídias armazenadas no dispositivo.
+
+#### Backup Local
+
+Criação de cópias locais de diretórios do Android.
+
+#### Limpeza de Armazenamento
+
+Transferir arquivos para o PC e liberar espaço no dispositivo.
+
+#### Migração de Dados
+
+Mover grandes volumes de arquivos entre Android e computador.
+
+#### Automação
+
+Transformar uma tarefa manual e repetitiva em um processo executável por script.
+
+---
+
+## 🎓 O que este projeto demonstra
 
 - Automação com Python;
 - Integração Python + ferramentas do sistema;
@@ -319,18 +243,17 @@ Transformar uma tarefa manual e repetitiva em um processo executável por script
 
 ---
 
-# Limitações
+## 🗺️ Roadmap
 
-- O dispositivo precisa permitir depuração USB;
-- A transferência depende da conexão física USB;
-- O desempenho varia conforme o dispositivo, cabo, armazenamento e computador;
-- O funcionamento depende da disponibilidade e configuração do ADB;
-- A exclusão automática exige atenção especial aos diretórios configurados;
-- O projeto foi desenvolvido principalmente para transferência Android → PC.
+**F1 — Transferência via ADB** ✅ Concluída — células “Teste 1” e “Versão total” do notebook: cópia da pasta inteira com `adb pull` e limpeza só após sucesso.
+
+**F2 — Variações de desempenho** ✅ Concluída — células “Versão com Lotes”, “Turbo Mode” e “Mescla (Turbo e Lotes)” do notebook.
+
+**F3 — Robustez e usabilidade** ⏳ Planejada — validação por hash, resume de transferências, logs e interface (itens de Próximos Passos).
 
 ---
 
-# Melhorias Futuras
+## 🔮 Próximos Passos — Melhorias Futuras
 
 - Interface gráfica;
 - Detecção automática do dispositivo;
@@ -351,7 +274,110 @@ Transformar uma tarefa manual e repetitiva em um processo executável por script
 
 ---
 
-# Status Final
+## ▶️ Como rodar — Pré-requisitos
+
+### Python
+
+Python 3.x instalado no computador.
+
+### ADB
+
+O **Android Debug Bridge** deve estar instalado e configurado.
+
+O ADB normalmente está disponível através das ferramentas de plataforma do Android SDK.
+
+### Depuração USB
+
+No Android:
+
+1. Ativar o modo desenvolvedor;
+2. Habilitar a depuração USB;
+3. Conectar o dispositivo via USB;
+4. Autorizar a chave de depuração no dispositivo.
+
+---
+
+## Configuração
+
+O script permite configurar:
+
+- Caminho do `adb.exe`;
+- Diretório de origem no Android;
+- Diretório de destino no PC.
+
+Exemplo de localização do ADB no Windows:
+
+```text
+C:\Users\<seu_usuario>\AppData\Local\Android\Sdk\platform-tools\adb.exe
+```
+
+A estrutura deve ser ajustada conforme a instalação do Android SDK.
+
+---
+
+## Como Executar
+
+### 1. Clonar
+
+```bash
+git clone https://github.com/Yuri-Fernando/Transfer_Android.git
+cd Transfer_Android
+```
+
+### 2. Configurar ADB
+
+Verifique se o dispositivo é reconhecido:
+
+```bash
+adb devices
+```
+
+O dispositivo deve aparecer como autorizado.
+
+### 3. Configurar caminhos
+
+Ajuste no script:
+
+- caminho do ADB;
+- pasta de origem no Android;
+- pasta de destino no PC.
+
+### 4. Executar
+
+```bash
+python transfer_whatsapp.py
+```
+
+No repositório atual o código está no notebook [`copiador_de_imagens_android.ipynb`](copiador_de_imagens_android.ipynb): abra-o no Jupyter, ajuste `caminho_adb`, `origem_android` e `destino_pc` na célula da versão desejada e execute-a. O comando acima vale quando a célula for exportada como `transfer_whatsapp.py`.
+
+O processo executará a transferência e, após a conclusão bem-sucedida, realizará a limpeza da origem.
+
+---
+
+## 📁 Estrutura do repositório
+
+```text
+Transfer_Android/
+├── copiador_de_imagens_android.ipynb   # notebook com as versões: Teste 1, Versão total, Lotes, Turbo Mode e Mescla
+└── README.md
+```
+
+O código está no notebook; não há um `transfer_whatsapp.py` versionado (ver Como Executar).
+
+---
+
+## ⚠️ Limitações
+
+- O dispositivo precisa permitir depuração USB;
+- A transferência depende da conexão física USB;
+- O desempenho varia conforme o dispositivo, cabo, armazenamento e computador;
+- O funcionamento depende da disponibilidade e configuração do ADB;
+- A exclusão automática exige atenção especial aos diretórios configurados;
+- O projeto foi desenvolvido principalmente para transferência Android → PC.
+
+---
+
+## Status
 
 🟢 **Concluído**
 
@@ -371,18 +397,23 @@ O projeto permanece como uma solução prática de **automação em Python e tra
 
 ---
 
-# Licença
+## Contexto / Observações
 
-MIT License.
-
-Use, modifique e compartilhe conforme os termos definidos no arquivo de licença do projeto.
+Ferramenta pessoal de automação, publicada como peça de portfólio. A limpeza apaga arquivos do dispositivo: use primeiro com uma pasta de teste.
 
 ---
 
-# Autor
+## 🤖 Autor
 
 **Yuri Fernando Dubbern**
 
-AI/ML Engineer · Python · Automation · Data Engineering · Systems Integration
+Engenharia Elétrica · Ciência da Computação · Inteligência Artificial ·
+Sistemas Embarcados · Projeto de Hardware · Pesquisa e Desenvolvimento
 
 [LinkedIn](https://www.linkedin.com/in/yuridubbern) · [GitHub](https://github.com/Yuri-Fernando) · [Lattes](http://lattes.cnpq.br/7151392692642166) · [Linktree](https://linktr.ee/yuri.f.dubbern)
+
+---
+
+## Licença
+
+Sem licença definida no repositório; todos os direitos reservados ao autor.
