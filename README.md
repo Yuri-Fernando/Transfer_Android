@@ -20,18 +20,10 @@ A solução utiliza uma estratégia de **transferência contínua da pasta**, se
 
 A proposta é transformar um processo potencialmente lento e sujeito a falhas em um fluxo automatizado:
 
-```text
-Android
-   ↓
-ADB
-   ↓
-Transferência contínua
-   ↓
-PC
-   ↓
-Validação da transferência
-   ↓
-Limpeza dos arquivos no Android
+```mermaid
+flowchart LR
+    a["Android"] --> adb["ADB"] --> t["Transferência contínua"] --> pc["PC"]
+    pc --> v["Validação da transferência"] --> l["Limpeza dos arquivos no Android"]
 ```
 
 O script foi pensado especialmente para cenários envolvendo **milhares de imagens**, como bibliotecas de mídia do WhatsApp.
@@ -81,37 +73,15 @@ Automatizar a transferência de grandes volumes de arquivos entre Android e PC, 
 
 ## 🏗️ Arquitetura do Fluxo
 
-```text
-        Android Device
-              │
-              │ USB
-              ▼
-     ┌─────────────────┐
-     │      ADB        │
-     │ Android Bridge  │
-     └────────┬────────┘
-              │
-              │ Continuous Transfer
-              ▼
-     ┌─────────────────┐
-     │      Python     │
-     │ transfer script  │
-     └────────┬────────┘
-              │
-              ▼
-        PC / Storage
-              │
-              ▼
-      Transfer validated?
-         │           │
-        Não         Sim
-         │           │
-         ▼           ▼
-       Stop      Delete source
-                     │
-                     ▼
-               Android space
-               reclaimed
+```mermaid
+flowchart TB
+    dev["Android Device"] -->|"USB"| adb["ADB<br/>Android Bridge"]
+    adb -->|"Continuous Transfer"| py["Python<br/>transfer script"]
+    py --> pc["PC / Storage"]
+    pc --> q{"Transfer validated?"}
+    q -->|"Não"| stop["Stop"]
+    q -->|"Sim"| del["Delete source"]
+    del --> sp["Android space reclaimed"]
 ```
 
 ---
@@ -132,14 +102,9 @@ Arquivo 10000 → conexão
 
 a abordagem busca manter uma sessão contínua para a transferência:
 
-```text
-Pasta
-  ↓
-ADB
-  ↓
-Stream contínuo
-  ↓
-PC
+```mermaid
+flowchart LR
+    p["Pasta"] --> a["ADB"] --> s["Stream contínuo"] --> pc["PC"]
 ```
 
 Essa estratégia reduz o overhead associado ao gerenciamento individual dos arquivos.
@@ -152,18 +117,11 @@ A exclusão dos arquivos no dispositivo é executada somente após a conclusão 
 
 Fluxo:
 
-```text
-Iniciar transferência
-        ↓
-Transferir arquivos
-        ↓
-Transferência concluída?
-        ├── Não → Não apagar arquivos
-        └── Sim
-              ↓
-        Executar limpeza
-              ↓
-        Liberar espaço
+```mermaid
+flowchart TB
+    i["Iniciar transferência"] --> t["Transferir arquivos"] --> q{"Transferência concluída?"}
+    q -->|"Não"| n["Não apagar arquivos"]
+    q -->|"Sim"| l["Executar limpeza"] --> e["Liberar espaço"]
 ```
 
 Essa lógica reduz o risco de perder os arquivos de origem em uma transferência incompleta.
@@ -172,20 +130,10 @@ Essa lógica reduz o risco de perder os arquivos de origem em uma transferência
 
 ## 🔎 Exemplo de Fluxo
 
-```text
-WhatsApp Media
-      ↓
-Android Storage
-      ↓
-ADB
-      ↓
-transfer_whatsapp.py
-      ↓
-PC / Backup
-      ↓
-Transferência concluída
-      ↓
-Arquivos removidos do Android
+```mermaid
+flowchart LR
+    w["WhatsApp Media"] --> s["Android Storage"] --> a["ADB"] --> py["transfer_whatsapp.py"]
+    py --> pc["PC / Backup"] --> ok["Transferência concluída"] --> rm["Arquivos removidos do Android"]
 ```
 
 ---
@@ -358,7 +306,7 @@ O processo executará a transferência e, após a conclusão bem-sucedida, reali
 
 ```text
 Transfer_Android/
-├── copiador_de_imagens_android.ipynb   # notebook com as versões: Teste 1, Versão total, Lotes, Turbo Mode e Mescla
+├── copiador_de_imagens_android.ipynb   # Teste 1, Versão total, Lotes, Turbo Mode, Mescla
 └── README.md
 ```
 
