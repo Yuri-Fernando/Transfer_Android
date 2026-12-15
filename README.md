@@ -306,7 +306,7 @@ O processo executará a transferência e, após a conclusão bem-sucedida, reali
 
 ```text
 Transfer_Android/
-├── copiador_de_imagens_android.ipynb   # Teste 1, Versão total, Lotes, Turbo Mode, Mescla
+├── copiador_de_imagens_android.ipynb   # versões total, lotes, turbo, mescla
 └── README.md
 ```
 
