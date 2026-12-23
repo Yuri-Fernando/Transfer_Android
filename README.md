@@ -134,9 +134,18 @@ Essa lógica reduz o risco de perder os arquivos de origem em uma transferência
 ## 🔎 Exemplo de Fluxo
 
 ```mermaid
-flowchart LR
-    w["WhatsApp Media"] --> s["Android Storage"] --> a["ADB"] --> py["transfer_whatsapp.py"]
-    py --> pc["PC / Backup"] --> ok["Transferência concluída"] --> rm["Arquivos removidos do Android"]
+flowchart TB
+    subgraph R1[" "]
+        direction LR
+        w["WhatsApp Media"] --> s["Android Storage"] --> a["ADB"] --> py["transfer_whatsapp.py"]
+    end
+    subgraph R2[" "]
+        direction LR
+        pc["PC / Backup"] --> ok["Transferência concluída"] --> rm["Arquivos removidos do Android"]
+    end
+    R1 --> R2
+    style R1 fill:none,stroke:none
+    style R2 fill:none,stroke:none
 ```
 
 ---
