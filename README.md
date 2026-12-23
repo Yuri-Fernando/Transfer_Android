@@ -75,13 +75,16 @@ Automatizar a transferência de grandes volumes de arquivos entre Android e PC, 
 
 ```mermaid
 flowchart TB
-    dev["Android Device"] -->|"USB"| adb["ADB<br/>Android Bridge"]
-    adb -->|"Continuous Transfer"| py["Python<br/>transfer script"]
-    py --> pc["PC / Storage"]
-    pc --> q{"Transfer validated?"}
-    q -->|"Não"| stop["Stop"]
-    q -->|"Sim"| del["Delete source"]
-    del --> sp["Android space reclaimed"]
+    subgraph R1["Transferência"]
+        direction LR
+        dev["Android Device"] -->|"USB"| adb["ADB<br/>Android Bridge"] --> py["Python<br/>transfer script"] --> pc["PC / Storage"]
+    end
+    subgraph R2["Validação e limpeza"]
+        direction LR
+        q{"Transfer<br/>validated?"} -->|"Não"| stop["Stop"]
+        q -->|"Sim"| del["Delete source"] --> sp["Android space<br/>reclaimed"]
+    end
+    R1 --> R2
 ```
 
 ---
@@ -118,7 +121,7 @@ A exclusão dos arquivos no dispositivo é executada somente após a conclusão 
 Fluxo:
 
 ```mermaid
-flowchart TB
+flowchart LR
     i["Iniciar transferência"] --> t["Transferir arquivos"] --> q{"Transferência concluída?"}
     q -->|"Não"| n["Não apagar arquivos"]
     q -->|"Sim"| l["Executar limpeza"] --> e["Liberar espaço"]
@@ -306,11 +309,11 @@ O processo executará a transferência e, após a conclusão bem-sucedida, reali
 
 ```text
 Transfer_Android/
-├── copiador_de_imagens_android.ipynb   # versões total, lotes, turbo, mescla
-└── README.md
+├── copiador_de_imagens_android.ipynb  # versões total, lotes, turbo e mescla
+└── LICENSE · README.md
 ```
 
-O código está no notebook; não há um `transfer_whatsapp.py` versionado (ver Como Executar).
+Não há `.gitignore`. Todo o código está no notebook; não há um `transfer_whatsapp.py` versionado (ver Como Executar).
 
 ---
 
